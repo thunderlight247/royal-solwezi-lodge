@@ -5,7 +5,6 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true,
-  // Set to false if you want fresh data on every request
+  useCdn: false,
   perspective: 'published',
 })

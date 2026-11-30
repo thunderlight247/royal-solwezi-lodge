@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import JsonLd from "@/components/JsonLd";
-import FloatingActions from "@/components/FloatingActions";
+import SiteLayout from "@/components/SiteLayout";
 import { business, siteUrl } from "@/data/business";
 import { media } from "@/data/media";
 
@@ -90,14 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <FloatingActions />
-        <JsonLd />
+        <SiteLayout>{children}</SiteLayout>
       </body>
     </html>
   );

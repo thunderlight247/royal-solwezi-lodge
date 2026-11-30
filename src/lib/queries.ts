@@ -8,7 +8,7 @@ const POST_CARD_FIELDS = `
   excerpt,
   coverImage,
   author,
-  publishedAt,
+  "publishedAt": coalesce(publishedAt, _createdAt),
   categories,
   tags,
   featured
@@ -17,8 +17,8 @@ const POST_CARD_FIELDS = `
 // Fetch all published posts (listing page)
 export async function getAllPosts() {
   return client.fetch(
-    `*[_type == "post" && defined(slug.current) && defined(publishedAt)]
-     | order(featured desc, publishedAt desc) {
+    `*[_type == "post" && defined(slug.current)]
+     | order(featured desc, coalesce(publishedAt, _createdAt) desc) {
       ${POST_CARD_FIELDS}
     }`
   )
@@ -28,9 +28,8 @@ export async function getAllPosts() {
 export async function getPostsByCategory(category: string) {
   // Category in URL is lowercased + hyphenated; match against stored values
   return client.fetch(
-    `*[_type == "post" && defined(slug.current) && defined(publishedAt)
-      && $category in categories]
-     | order(featured desc, publishedAt desc) {
+    `*[_type == "post" && defined(slug.current) && $category in categories]
+     | order(featured desc, coalesce(publishedAt, _createdAt) desc) {
       ${POST_CARD_FIELDS}
     }`,
     { category }
@@ -40,7 +39,7 @@ export async function getPostsByCategory(category: string) {
 // Get all unique categories across published posts
 export async function getAllCategories(): Promise<string[]> {
   const posts = await client.fetch(
-    `*[_type == "post" && defined(publishedAt)] { categories }`
+    `*[_type == "post"] { categories }`
   )
   const all: string[] = posts.flatMap((p: { categories?: string[] }) => p.categories ?? [])
   return [...new Set(all)].sort()
@@ -56,7 +55,7 @@ export async function getPostBySlug(slug: string) {
       excerpt,
       coverImage,
       author,
-      publishedAt,
+      "publishedAt": coalesce(publishedAt, _createdAt),
       categories,
       tags,
       body,

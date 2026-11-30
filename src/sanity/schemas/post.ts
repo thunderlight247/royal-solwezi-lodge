@@ -74,6 +74,8 @@ export default defineType({
       name: 'publishedAt',
       title: 'Published At',
       type: 'datetime',
+      initialValue: () => new Date().toISOString(),
+      description: 'Publication date and time. Defaults to now.',
     }),
     defineField({
       name: 'categories',
@@ -134,19 +136,21 @@ export default defineType({
     select: {
       title: 'title',
       media: 'coverImage',
-      subtitle: 'publishedAt',
+      publishedAt: 'publishedAt',
+      createdAt: '_createdAt',
     },
-    prepare({ title, media, subtitle }) {
+    prepare({ title, media, publishedAt, createdAt }) {
+      const date = publishedAt || createdAt
       return {
         title,
         media,
-        subtitle: subtitle
-          ? new Date(subtitle).toLocaleDateString('en-GB', {
+        subtitle: date
+          ? new Date(date).toLocaleDateString('en-GB', {
               day: 'numeric',
               month: 'short',
               year: 'numeric',
             })
-          : 'Draft',
+          : 'Published',
       }
     },
   },

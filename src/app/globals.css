@@ -9,7 +9,20 @@
 
 html { scroll-behavior: smooth; }
 body { @apply bg-cream text-ink font-sans antialiased; }
-h1, h2, h3, h4 { @apply font-serif text-forest; }
+body:has(#sanity) {
+  background-color: transparent;
+  color: inherit;
+  height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+h1:not(#sanity *),
+h2:not(#sanity *),
+h3:not(#sanity *),
+h4:not(#sanity *) {
+  @apply font-serif text-forest;
+}
 
 ::selection { background: #fdb41340; color: #073d07; }
 
