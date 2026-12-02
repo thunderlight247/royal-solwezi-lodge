@@ -17,18 +17,20 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
   if (!posts || posts.length === 0) return null
 
   return (
-    <section className="mt-16 pt-10 border-t border-stone-200">
-      <h2 className="text-xl font-bold font-serif text-stone-800 mb-6">
-        You might also enjoy
+    <section className="mt-14 border-t border-line pt-10">
+      <h2 className="mb-6 font-serif text-2xl font-bold text-forest-dark">
+        You Might Also Enjoy
       </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         {posts.map((post) => {
           const coverUrl = post.coverImage?.asset?._ref
-            ? urlFor(post.coverImage).width(400).height(240).fit('crop').url()
+            ? urlFor(post.coverImage).width(600).height(360).fit('crop').auto('format').url()
             : null
           const date = post.publishedAt
             ? new Date(post.publishedAt).toLocaleDateString('en-GB', {
-                day: 'numeric', month: 'short', year: 'numeric',
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
               })
             : null
 
@@ -36,30 +38,30 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
             <Link
               key={post._id}
               href={`/blog/${post.slug.current}`}
-              className="group bg-stone-50 rounded-xl overflow-hidden hover:shadow-md transition-shadow border border-stone-100"
+              className="card group overflow-hidden transition-all duration-300 hover:border-gold/40 hover:shadow-md"
             >
-              <div className="relative h-36 bg-stone-200">
+              <div className="relative h-36 bg-tint">
                 {coverUrl ? (
                   <Image
                     src={coverUrl}
                     alt={post.coverImage?.alt || post.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, 33vw"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-50 to-stone-200">
-                    <span className="text-3xl">🏨</span>
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-tint to-line">
+                    <span className="text-3xl text-forest/30">🏨</span>
                   </div>
                 )}
               </div>
               <div className="p-4">
-                <p className="text-sm font-semibold text-stone-800 leading-snug group-hover:text-amber-700 transition-colors line-clamp-2 font-serif">
+                <p className="line-clamp-2 font-serif text-sm font-semibold leading-snug text-forest transition-colors group-hover:text-gold-deep">
                   {post.title}
                 </p>
                 {date && (
-                  <p className="flex items-center gap-1 text-xs text-stone-400 mt-2">
-                    <CalendarDays size={11} />
+                  <p className="mt-2 flex items-center gap-1 text-xs text-ink/50">
+                    <CalendarDays size={11} className="text-gold-deep" />
                     {date}
                   </p>
                 )}

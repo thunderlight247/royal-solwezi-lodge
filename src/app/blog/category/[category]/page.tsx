@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { getPostsByCategory, getAllCategorySlugs } from '@/lib/queries'
 import { pageMeta } from '@/lib/metadata'
 import PostCard from '@/components/blog/PostCard'
-import { ArrowLeft, Tag } from 'lucide-react'
+import { PageHero } from '@/components/Section'
+import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 
 type Props = {
@@ -57,39 +58,28 @@ export default async function CategoryPage({ params }: Props) {
   if (posts.length === 0) notFound()
 
   return (
-    <main className="min-h-screen bg-stone-50">
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-stone-900 to-stone-800 text-white py-16 px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-amber-500/20 text-amber-400 text-sm font-medium px-3 py-1.5 rounded-full mb-4">
-            <Tag size={14} />
-            Category
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold font-serif mb-3">
-            {label}
-          </h1>
-          <p className="text-stone-400 text-sm">
-            {posts.length} {posts.length === 1 ? 'post' : 'posts'}
-          </p>
-        </div>
-      </section>
+    <div className="bg-cream">
+      <PageHero
+        tag="Category"
+        title={label}
+        intro={`${posts.length} ${posts.length === 1 ? 'article' : 'articles'} published under ${label}`}
+      />
 
-      {/* Posts */}
-      <section className="max-w-6xl mx-auto px-4 py-14">
+      <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-stone-500 hover:text-amber-700 transition-colors mb-10"
+          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-forest transition-colors hover:text-gold-deep"
         >
           <ArrowLeft size={15} />
           All Posts
         </Link>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post: Post) => (
             <PostCard key={post._id} post={post} />
           ))}
         </div>
       </section>
-    </main>
+    </div>
   )
 }
