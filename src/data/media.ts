@@ -2,6 +2,9 @@
 // All external stock photos and public images have been completely removed.
 export const media = {
   hero: "/images/exterior/exterior-1.jpeg",
+  // Actual pixel size of the hero photo, used for Open Graph tags.
+  // TODO: a dedicated 1200x630 social share image would crop better on Facebook/WhatsApp.
+  heroSize: { width: 1080, height: 810 },
   summerHut: "/images/exterior/exterior-2.jpeg",
   compound: "/images/exterior/exterior-1.jpeg",
   exterior: [

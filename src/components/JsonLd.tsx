@@ -7,28 +7,42 @@ export default function JsonLd() {
   const fullHeroUrl = `${siteUrl}${media.hero}`;
   const fullLogoUrl = `${siteUrl}/logo.jpg`;
 
-  // 1. Primary LodgingBusiness Schema
+  // Converts "1:00 PM" style times from business.ts into schema.org "13:00:00".
+  const toIsoTime = (t: string) => {
+    const m = t.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!m) return undefined;
+    let h = Number(m[1]) % 12;
+    if (m[3].toUpperCase() === "PM") h += 12;
+    return `${String(h).padStart(2, "0")}:${m[2]}:00`;
+  };
+
+  const sameAs = [business.social.facebook, business.social.instagram].filter(Boolean);
+
+  // 1. Primary LodgingBusiness Schema.
+  // Every value below comes from facts already published on the site
+  // (business.ts, rooms.ts, the FAQ and amenities copy). Unconfirmed facts are
+  // only added once they are set in business.ts.
   const lodgingBusiness: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": ["LodgingBusiness", "Motel", "BedAndBreakfast"],
+    "@type": "LodgingBusiness",
     "@id": `${siteUrl}/#lodging`,
     name: business.name,
-    legalName: business.name,
     url: siteUrl,
     logo: fullLogoUrl,
     image: [
       fullHeroUrl,
-      `${siteUrl}/images/exterior/exterior-1.jpeg`,
       `${siteUrl}/images/exterior/exterior-2.jpeg`,
       `${siteUrl}/images/interior/lobby-stairs.jpeg`,
+      `${siteUrl}/images/rooms/executive-1.jpeg`,
     ],
     description:
-      "Royal Solwezi Lodge offers 17 comfortable guest rooms (Executive, Deluxe with air conditioning, and Standard with fan cooling), an outdoor summer hut, conference hall, and event grounds in Agona Swedru, Central Region, Ghana.",
+      "Royal Solwezi Lodge offers 17 comfortable guest rooms (Executive and Deluxe with air conditioning, Standard with ceiling fans), a kitchen and bar, an outdoor summer hut, a conference room, and an event center in Agona Swedru, Central Region, Ghana.",
     telephone: business.phone,
     email: business.email,
-    priceRange: "$$",
+    numberOfRooms: business.roomCount,
     currenciesAccepted: "GHS",
-    paymentAccepted: "Cash, Mobile Money (MTN MoMo, Telecel Cash), Bank Transfer",
+    // As stated in the site FAQ.
+    paymentAccepted: "Cash, Mobile Money (MTN Mobile Money, Telecel Cash), Bank Transfer",
     address: {
       "@type": "PostalAddress",
       streetAddress: l.street,
@@ -36,15 +50,24 @@ export default function JsonLd() {
       addressRegion: l.region,
       addressCountry: l.countryCode,
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      // Agona Swedru coordinate approximation
-      latitude: 5.5333,
-      longitude: -0.7000,
-    },
     hasMap: business.googleMapsUrl,
-    checkinTime: "13:00:00",
-    checkoutTime: "12:00:00",
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: business.phone,
+        contactType: "reservations",
+        availableLanguage: ["English"],
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: business.altPhone,
+        contactType: "customer service",
+        availableLanguage: ["English"],
+      },
+    ],
+    checkinTime: toIsoTime(business.checkIn),
+    checkoutTime: toIsoTime(business.checkOut),
+    // Reception is listed as "Open 24/7".
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -62,14 +85,16 @@ export default function JsonLd() {
       },
     ],
     amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Standby Power Generator", value: true },
-      { "@type": "LocationFeatureSpecification", name: "24/7 Security", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Free Gated Parking", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Conference Room", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Summer Hut Relaxation Area", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Laundry & Ironing Services", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Air Conditioning", value: true },
-    ],
+      "Air Conditioning (Executive & Deluxe rooms)",
+      "Kitchen & Bar",
+      "Conference Room (30-40 people)",
+      "Event Center",
+      "Summer Hut Relaxation Area",
+      "Laundry & Ironing Services",
+      "Free Gated Parking",
+      "24/7 Security",
+      "Standby Power Generator",
+    ].map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
     containsPlace: rooms.map((r) => ({
       "@type": "HotelRoom",
       name: r.title,
@@ -85,6 +110,16 @@ export default function JsonLd() {
       },
     })),
   };
+
+  if (sameAs.length) lodgingBusiness.sameAs = sameAs;
+  if (business.priceRange) lodgingBusiness.priceRange = business.priceRange;
+  if (business.geo) {
+    lodgingBusiness.geo = {
+      "@type": "GeoCoordinates",
+      latitude: business.geo.latitude,
+      longitude: business.geo.longitude,
+    };
+  }
 
   if (business.rating) {
     lodgingBusiness.aggregateRating = {

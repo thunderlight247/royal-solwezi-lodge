@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import SiteLayout from "@/components/SiteLayout";
 import { business, siteUrl } from "@/data/business";
 import { media } from "@/data/media";
+
+// Self-hosted at build time: no render-blocking request to Google Fonts and no layout shift on swap.
+// Both are variable fonts, so one file covers every weight. Italic Playfair is left out
+// (only blog quotes use it and the browser slants the regular face), which saves a ~40 KB font download.
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
@@ -54,8 +61,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${siteUrl}${media.hero}`,
-        width: 1200,
-        height: 800,
+        ...media.heroSize,
         alt: `${business.name} - Front View & Summer Hut`,
       },
     ],
@@ -67,25 +73,17 @@ export const metadata: Metadata = {
     images: [`${siteUrl}${media.hero}`],
   },
   icons: {
-    icon: "/logo.jpg",
-    apple: "/logo.jpg",
+    icon: [{ url: "/icon-48.png", sizes: "48x48", type: "image/png" }],
+    apple: "/apple-touch-icon.png",
   },
   verification: {
-    google: "GjEZwEuaUdlCm7EfFKzPTiKtPqyb4CtclzSn7Vse5C0",
+    google: googleVerification || "GjEZwEuaUdlCm7EfFKzPTiKtPqyb4CtclzSn7Vse5C0",
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
         <SiteLayout>{children}</SiteLayout>
       </body>

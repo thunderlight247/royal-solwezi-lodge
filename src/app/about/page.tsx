@@ -17,7 +17,7 @@ import { media } from "@/data/media";
 import { PageHero } from "@/components/Section";
 
 export const metadata = pageMeta(
-  "About Royal Solwezi Lodge",
+  "About Us",
   "Discover Royal Solwezi Lodge in Agona Swedru, Central Region, Ghana — 17 rooms, outdoor summer hut, kitchen and bar, conference room, and authentic hospitality.",
   "/about"
 );

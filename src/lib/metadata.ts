@@ -13,7 +13,10 @@ export function pageMeta(
 ): Metadata {
   const fullTitle = path === "/" ? title : `${title} | ${business.name}`;
   const canonicalUrl = `${siteUrl}${path === "/" ? "" : path}`;
+  // Fall back to the hero photo, whose real size we know. Custom images get no
+  // width/height so we never advertise dimensions that are wrong.
   const ogImage = options?.image || media.hero;
+  const ogImageSize = options?.image ? {} : media.heroSize;
   const fullOgImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
 
   const defaultKeywords = [
@@ -32,7 +35,9 @@ export function pageMeta(
   const keywords = options?.keywords ? [...options.keywords, ...defaultKeywords] : defaultKeywords;
 
   return {
-    title: fullTitle,
+    // `absolute` stops the root layout's "%s | Royal Solwezi Lodge" template from
+    // adding the brand a second time.
+    title: { absolute: fullTitle },
     description,
     keywords,
     alternates: {
@@ -48,8 +53,7 @@ export function pageMeta(
       images: [
         {
           url: fullOgImageUrl,
-          width: 1200,
-          height: 630,
+          ...ogImageSize,
           alt: `${business.name} - ${title}`,
         },
       ],

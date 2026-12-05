@@ -1,6 +1,8 @@
 "use client";
-import { useSpring, animated, to } from "@react-spring/web";
+import { useRef } from "react";
 
+// Subtle 3D tilt on mouse hover. Plain CSS transitions instead of a spring library,
+// and it does nothing on touch screens, where hover tilt can't be seen anyway.
 export default function TiltCard({
   children,
   className = "",
@@ -8,36 +10,24 @@ export default function TiltCard({
   children: React.ReactNode;
   className?: string;
 }) {
-  const [s, api] = useSpring(() => ({
-    rx: 0,
-    ry: 0,
-    sc: 1,
-    config: { tension: 220, friction: 20 },
-  }));
+  const ref = useRef<HTMLDivElement>(null);
+  const set = (rx: number, ry: number, sc: number) => {
+    if (ref.current) ref.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc})`;
+  };
 
   return (
-    <animated.div
+    <div
+      ref={ref}
       className={className}
-      style={{
-        transform: to(
-          [s.rx, s.ry, s.sc],
-          (rx, ry, sc) =>
-            `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc})`
-        ),
-      }}
-      onMouseMove={(e) => {
+      style={{ transition: "transform 300ms cubic-bezier(0.22,1,0.36,1), box-shadow 300ms" }}
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return;
         const r = e.currentTarget.getBoundingClientRect();
-        api.start({
-          ry: ((e.clientX - r.left) / r.width - 0.5) * 3,
-          rx: -((e.clientY - r.top) / r.height - 0.5) * 3,
-          sc: 1.015,
-        });
+        set(-((e.clientY - r.top) / r.height - 0.5) * 3, ((e.clientX - r.left) / r.width - 0.5) * 3, 1.015);
       }}
-      onMouseLeave={() => {
-        api.start({ rx: 0, ry: 0, sc: 1 });
-      }}
+      onPointerLeave={() => set(0, 0, 1)}
     >
       {children}
-    </animated.div>
+    </div>
   );
 }

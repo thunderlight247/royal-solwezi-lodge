@@ -11,8 +11,7 @@ export const metadata = pageMeta(
   "/book"
 );
 
-export default async function Book({ searchParams }: { searchParams: Promise<{ room?: string }> }) {
-  const { room } = await searchParams;
+export default function Book() {
 
   return (
     <>
@@ -24,7 +23,7 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ r
 
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <BookingForm defaultRoom={room ?? ""} />
+          <BookingForm />
         </div>
 
         <aside className="space-y-6">

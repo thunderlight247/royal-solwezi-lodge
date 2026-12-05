@@ -24,6 +24,12 @@ export default function BookingForm({ defaultRoom = "" }: { defaultRoom?: string
   const [checkOut, setCheckOut] = useState<string>("");
   const [selectedRoomTitle, setSelectedRoomTitle] = useState<string>(defaultRoom);
   const [today, setToday] = useState<string>("");
+
+  // Pick up ?room=... from links like "Reserve Room" on the client, so /book can be a static page.
+  useEffect(() => {
+    const room = new URLSearchParams(window.location.search).get("room");
+    if (room) setSelectedRoomTitle(room);
+  }, []);
   const formId = useId();
 
   useEffect(() => {
