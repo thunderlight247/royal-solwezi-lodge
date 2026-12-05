@@ -1,5 +1,5 @@
 "use client";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useScroll } from "framer-motion";
 import { MessageCircle, ArrowUp } from "lucide-react";
 import { whatsappUrl, hasWhatsApp } from "@/lib/whatsapp";
 import { useEffect, useState } from "react";
@@ -14,10 +14,9 @@ export default function FloatingActions() {
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-  if (!hasWhatsApp()) return null;
 
   return (
-    <div className="fixed bottom-6 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-24 right-5 z-40 lg:bottom-6 flex flex-col items-end gap-3">
       {/* Scroll to top */}
       <AnimatePresence>
         {showTop && (
@@ -35,8 +34,8 @@ export default function FloatingActions() {
         )}
       </AnimatePresence>
 
-      {/* WhatsApp CTA */}
-      <motion.a
+      {/* WhatsApp CTA (desktop; phones get it in MobileBookingBar) */}
+      {hasWhatsApp() && <motion.a
         href={whatsappUrl()}
         target="_blank"
         rel="noopener noreferrer"
@@ -46,11 +45,11 @@ export default function FloatingActions() {
         transition={{ delay: 0.5, type: "spring", stiffness: 260, damping: 20 }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        className="flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-green-900/30 hover:bg-[#20bd5a]"
+        className="hidden items-center gap-2 rounded-full bg-[#25D366] lg:flex px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-green-900/30 hover:bg-[#20bd5a]"
       >
         <MessageCircle size={20} fill="white" strokeWidth={1.5} />
-        <span className="hidden sm:inline">Chat with us</span>
-      </motion.a>
+        <span>Chat with us</span>
+      </motion.a>}
     </div>
   );
 }

@@ -13,8 +13,11 @@ type RelatedPost = {
   categories?: string[]
 }
 
-export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
-  if (!posts || posts.length === 0) return null
+export default function RelatedPosts({ posts: rawPosts }: { posts: (RelatedPost | null)[] }) {
+  // A related-post reference can point at a deleted, draft-only or unpublished post,
+  // which Sanity returns as null. Skip those instead of crashing the page build.
+  const posts = (rawPosts ?? []).filter((p): p is RelatedPost => Boolean(p?.slug?.current))
+  if (posts.length === 0) return null
 
   return (
     <section className="mt-14 border-t border-line pt-10">

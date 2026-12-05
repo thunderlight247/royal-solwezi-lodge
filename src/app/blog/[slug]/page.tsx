@@ -38,18 +38,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   if (!post) {
-    return { title: 'Post Not Found' }
+    return { title: 'Post Not Found', robots: { index: false } }
   }
 
   const title = post.seoTitle || post.title
   const description =
     post.seoDescription || post.excerpt || `Read ${post.title} on the Royal Solwezi Lodge blog.`
-  const coverUrl = post.coverImage?.asset?._ref
+  const hasCover = Boolean(post.coverImage?.asset?._ref)
+  const coverUrl = hasCover
     ? urlFor(post.coverImage).width(1200).height(630).fit('crop').auto('format').url()
     : `${siteUrl}${media.hero}`
+  const coverSize = hasCover ? { width: 1200, height: 630 } : media.heroSize
 
   return {
-    title: `${title} | ${business.name}`,
+    // `absolute` stops the root layout template from repeating the brand name.
+    title: { absolute: `${title} | ${business.name}` },
     description,
     alternates: { canonical: `${siteUrl}/blog/${slug}` },
     openGraph: {
@@ -60,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       publishedTime: post.publishedAt,
       authors: [post.author || business.name],
-      images: [{ url: coverUrl, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: coverUrl, ...coverSize, alt: post.title }],
     },
     twitter: {
       card: 'summary_large_image',

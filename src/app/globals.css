@@ -2,10 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
+/* --font-sans and --font-serif are set on <html> by next/font in layout.tsx */
 
 @layer base {
   html { scroll-behavior: smooth; }
@@ -18,10 +15,8 @@
     overflow: hidden;
   }
 
-  h1:not(#sanity *),
-  h2:not(#sanity *),
-  h3:not(#sanity *),
-  h4:not(#sanity *) {
+  /* :where() keeps specificity at zero so utilities like text-white win on dark sections */
+  :where(h1, h2, h3, h4):where(:not(#sanity *)) {
     @apply font-serif text-forest;
   }
 }
@@ -30,6 +25,8 @@
 
 :focus-visible { outline: 3px solid #E0A100; outline-offset: 2px; }
 
+/* In the components layer so utilities (hidden, w-full, etc.) can override them */
+@layer components {
 .card { @apply rounded-2xl border border-line bg-white shadow-sm; }
 
 .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm; }
@@ -46,3 +43,4 @@
 /* Decorative section divider */
 .section-divider { @apply my-1 flex items-center justify-center gap-3 text-gold; }
 .section-divider::before, .section-divider::after { content: ""; @apply block h-px w-12 bg-gold/40; }
+}
