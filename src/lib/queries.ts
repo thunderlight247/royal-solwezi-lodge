@@ -1,4 +1,14 @@
-import { client } from '@/sanity/client'
+import { client as sanityClient } from '@/sanity/client'
+import { sanityConfigured } from '@/sanity/env'
+
+// Skip network calls entirely when Sanity is not set up (e.g. local dev without .env.local)
+const client = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  fetch: async (query: string, params: Record<string, unknown> = {}): Promise<any> => {
+    if (!sanityConfigured) throw new Error('Sanity is not configured')
+    return sanityClient.fetch(query, params)
+  },
+}
 
 // Only surface posts whose publish timestamp is in the past or present,
 // enabling scheduled future publishedAt dates to go live automatically.
@@ -85,4 +95,11 @@ export async function getAllPostSlugs() {
 export async function getAllCategorySlugs() {
   const categories = await getAllCategories()
   return categories.map((cat) => ({ category: cat }))
+}
+
+// Published post slugs with their last edit time, for sitemap.xml
+export async function getPostsForSitemap(): Promise<{ slug: string; updatedAt: string }[]> {
+  return client.fetch(
+    `*[${PUBLISHED_POST_FILTER}] { "slug": slug.current, "updatedAt": _updatedAt }`
+  )
 }

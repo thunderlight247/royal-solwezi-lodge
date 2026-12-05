@@ -34,18 +34,18 @@ export default function Home() {
               Royal Solwezi Lodge offers seventeen comfortable rooms across Executive, Deluxe (both air-conditioned), and Standard (fan-cooled) categories. Guests enjoy authentic Ghanaian dining from our bar and kitchen, a cool summer hut for daytime relaxation, an on-site conference room accommodating 30 to 40 people, an event center, and full laundry services within a secure, gated compound near the Ekwamkrom Police Barrier.
             </p>
 
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-xl bg-cream p-3 text-center border border-line">
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="rounded-xl border border-line bg-cream p-2.5 text-center sm:p-3">
                 <BedDouble size={20} className="mx-auto text-gold" />
                 <p className="mt-1 text-xs font-semibold text-forest">17 Guest Rooms</p>
                 <p className="text-[11px] text-ink/60">AC &amp; Fan Options</p>
               </div>
-              <div className="rounded-xl bg-cream p-3 text-center border border-line">
+              <div className="rounded-xl border border-line bg-cream p-2.5 text-center sm:p-3">
                 <Sun size={20} className="mx-auto text-gold" />
                 <p className="mt-1 text-xs font-semibold text-forest">Summer Hut</p>
                 <p className="text-[11px] text-ink/60">Rest &amp; Relaxation</p>
               </div>
-              <div className="rounded-xl bg-cream p-3 text-center border border-line">
+              <div className="rounded-xl border border-line bg-cream p-2.5 text-center sm:p-3">
                 <Shield size={20} className="mx-auto text-gold" />
                 <p className="mt-1 text-xs font-semibold text-forest">Gated Security</p>
                 <p className="text-[11px] text-ink/60">24/7 Front Guard</p>
@@ -69,9 +69,9 @@ export default function Home() {
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
             <div className="absolute bottom-4 left-4 right-4 text-white">
-              <p className="font-serif text-lg font-semibold">Summer Hut &amp; Relaxation Space</p>
+              <p className="font-serif text-lg font-semibold text-white">Summer Hut &amp; Relaxation Space</p>
               <p className="text-xs text-white/80">Cool open-air spots to sit back, rest, converse, and unwind.</p>
             </div>
           </div>

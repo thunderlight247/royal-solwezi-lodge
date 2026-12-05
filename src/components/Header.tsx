@@ -23,9 +23,9 @@ export default function Header() {
       className="sticky top-0 z-40 border-b border-line bg-cream/97 backdrop-blur-sm"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
-        <Link href="/" className="flex items-center gap-3 shrink-0" aria-label={`${business.name} home`}>
-          <Image src="/logo.jpg" alt="" width={48} height={46} className="h-11 w-auto rounded-lg" priority />
-          <span className="font-serif text-xl font-semibold text-forest">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label={`${business.name} home`}>
+          <Image src="/logo.jpg" alt="" width={48} height={46} className="h-10 w-auto rounded-lg sm:h-11" priority />
+          <span className="whitespace-nowrap font-serif text-lg font-semibold text-forest sm:text-xl">
             Royal Solwezi <span className="text-gold">Lodge</span>
           </span>
         </Link>
@@ -57,7 +57,7 @@ export default function Header() {
           {/* Desktop Book CTA */}
           <Link
             href="/book"
-            className="btn btn-gold btn-sm hidden lg:inline-flex"
+            className="btn btn-gold btn-sm hidden whitespace-nowrap sm:inline-flex"
           >
             Book Now
           </Link>

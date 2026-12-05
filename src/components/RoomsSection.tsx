@@ -24,9 +24,9 @@ export default function RoomsSection() {
 
       <div className="grid gap-6 sm:grid-cols-2 md:gap-7 lg:grid-cols-3">
         {rooms.map((r, i) => (
-          <Reveal key={r.id} delay={i * 0.08}>
+          <Reveal key={r.id} delay={i * 0.08} className="h-full">
             <TiltCard
-              className={`card group relative h-full overflow-hidden transition-shadow duration-300 hover:shadow-2xl ${
+              className={`card group relative flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-2xl ${
                 r.id === FEATURED_ID ? "ring-2 ring-gold/60 shadow-lg shadow-gold/10" : ""
               }`}
             >
@@ -58,7 +58,7 @@ export default function RoomsSection() {
                 </span>
               </div>
 
-              <div className="flex flex-col p-5 sm:p-6">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-serif text-2xl leading-tight">{r.title}</h3>
                 </div>
@@ -91,8 +91,8 @@ export default function RoomsSection() {
                   ))}
                 </div>
 
-                {/* CTA row */}
-                <div className="mt-5 flex gap-2">
+                {/* CTA row (pinned to the bottom so buttons line up across cards) */}
+                <div className="mt-auto flex gap-2 pt-5">
                   <button
                     onClick={() => setSel(r)}
                     className="btn btn-outline flex-1 rounded-xl text-xs px-2"
