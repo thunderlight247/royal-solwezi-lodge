@@ -7,7 +7,7 @@ import { media } from "@/data/media";
 
 const entrance = { duration: 0.72, ease: [0.22, 1, 0.36, 1] } as const;
 const box: Variants = { hidden: {}, show: { transition: { delayChildren: 0.12, staggerChildren: 0.1 } } };
-const item: Variants = { hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: entrance } };
+const item: Variants = { hidden: { opacity: 1, y: 0 }, show: { opacity: 1, y: 0, transition: entrance } };
 
 export default function Hero() {
   return (

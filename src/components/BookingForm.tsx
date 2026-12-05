@@ -1,5 +1,5 @@
 "use client";
-import { useState, useId, useMemo } from "react";
+import { useState, useId, useMemo, useEffect } from "react";
 import {
   User,
   Phone,
@@ -23,10 +23,12 @@ export default function BookingForm({ defaultRoom = "" }: { defaultRoom?: string
   const [checkIn, setCheckIn] = useState<string>("");
   const [checkOut, setCheckOut] = useState<string>("");
   const [selectedRoomTitle, setSelectedRoomTitle] = useState<string>(defaultRoom);
+  const [today, setToday] = useState<string>("");
   const formId = useId();
 
-  // Today in YYYY-MM-DD
-  const today = new Date().toISOString().split("T")[0];
+  useEffect(() => {
+    setToday(new Date().toISOString().split("T")[0]);
+  }, []);
 
   const selectedRoomObj = useMemo(() => {
     return rooms.find((r) => r.title === selectedRoomTitle);
@@ -181,7 +183,7 @@ export default function BookingForm({ defaultRoom = "" }: { defaultRoom?: string
                   id="checkIn"
                   name="checkIn"
                   type="date"
-                  min={today}
+                  min={today || undefined}
                   required
                   value={checkIn}
                   onChange={(e) => {
@@ -205,7 +207,7 @@ export default function BookingForm({ defaultRoom = "" }: { defaultRoom?: string
                   id="checkOut"
                   name="checkOut"
                   type="date"
-                  min={checkIn || today}
+                  min={checkIn || today || undefined}
                   required
                   value={checkOut}
                   onChange={(e) => setCheckOut(e.target.value)}

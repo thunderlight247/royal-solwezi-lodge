@@ -64,7 +64,7 @@ export default function GalleryGrid() {
             <motion.li
               key={g.src}
               layout
-              initial={{ opacity: 0, scale: 0.94 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.25 }}
