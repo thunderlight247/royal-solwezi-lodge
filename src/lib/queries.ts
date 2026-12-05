@@ -78,7 +78,7 @@ export async function getPostBySlug(slug: string) {
       seoDescription,
       "relatedPosts": relatedPosts[]->{
         ${POST_CARD_FIELDS}
-      }[coalesce(publishedAt, _createdAt) <= now()]
+      }[defined(_id) && defined(slug.current) && publishedAt <= now()]
     }`,
     { slug }
   )
