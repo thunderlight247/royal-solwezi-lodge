@@ -1,7 +1,7 @@
 # Royal Solwezi Lodge
 
 Website for **Royal Solwezi Lodge**, a 17-room lodge near the Ekwamkrom Police Barrier in Agona Swedru, Central Region, Ghana.
-Live at [royalsolwezilodge.com](https://royalsolwezilodge.com).
+Live at [www.royalsolwezilodge.com](https://www.royalsolwezilodge.com).
 
 Built with Next.js 15 (App Router), React 19, Tailwind CSS 3 and Framer Motion. The blog is powered by Sanity, with the editor at `/studio`.
 
